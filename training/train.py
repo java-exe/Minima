@@ -60,7 +60,7 @@ def estimate_val_loss(model, val_loader, val_steps, device, cfg):
             logits  = model(input_ids)
             B, T, V = logits.shape
             loss    = nn.functional.cross_entropy(
-                logits.view(B * T, V), target_ids.view(B * T))
+                logits.view(B * T, V), target_ids.view(B * T), ignore_index=0)
         total_loss += loss.item()
     model.train()
     return total_loss / min(val_steps, i + 1)
@@ -213,6 +213,7 @@ def main():
                 ce_loss = nn.functional.cross_entropy(
                     logits.view(B * T, V),
                     target_ids.view(B * T),
+                    ignore_index=0
                 )
 
     # Selective Backprop (auf Basis des reinen CE-Loss)
