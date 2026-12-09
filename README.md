@@ -19,10 +19,12 @@ zusammen mit ihrer Router-Zeile zwischen Workern). System läuft, die zentrale
 Hypothese ist noch nicht getestet. Siehe docs/Archipelago.md.
 
 ## Stand
-Läuft: Tokenizer, Modell, Training, Textgenerierung .
+Läuft: Tokenizer, Modell, Training, Textgenerierung ([Trainingsschritt, Loss]).
+[Beispielausgabe hier einfügen]
 In Arbeit: ONNX-Export, C++-Inference, WPF-Frontend.
 
 ## Entstehung
-Als HTL-Schulprojekt begonnen, inzwischen ein Einzelprojekt. Architektur und erste
-Implementierung sind von mir. Für Refactoring, Tests und das Härten des verteilten
-Trainings habe ich Claude Code eingesetzt (siehe Commit-Historie).
+Als HTL-Projekt für zwei Personen angelegt. Architektur, Training und Archipelago
+habe ich entwickelt, Florian Mayr hat bisher eine Korrektur am Training
+beigesteuert (<pad>-Tokens im Loss). Für Refactoring, Tests und das Härten des
+verteilten Trainings wurde Claude Code eingesetzt (siehe Commit-Historie).
